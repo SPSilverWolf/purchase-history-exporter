@@ -1,8 +1,8 @@
-# Universal Purchase Exporter
+# Purchase History Explorter
 
-[中文使用说明](#中文使用说明) · [Download ZIP](https://github.com/SPSilverWolf/universal-purchase-exporter/archive/refs/heads/main.zip)
+[中文使用说明](#中文使用说明) · [Download ZIP](https://github.com/SPSilverWolf/purchase-history-explorter/archive/refs/heads/main.zip)
 
-Export purchase history from **Home Depot US** and **Amazon US** to local JSON. This independent, experimental Manifest V3 extension uses the signed-in browser and two site-specific parsers. It has no AI, learning mode, analytics or server. It does not work on arbitrary stores.
+Export purchase history from **Home Depot US** and **Amazon US** to local JSON. This independent, experimental Manifest V3 extension uses the signed-in browser and two site-specific parsers. It does not work on arbitrary stores.
 
 | Store | Open this page | Product identifiers |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Compare the first and last order, order count and a few multi-item receipts with
 
 ## 中文使用说明
 
-这是独立开发的实验版扩展，目前支持 **Home Depot 美国站和 Amazon 美国站的英文页面**。每个网站单独导出一个 JSON 文件。无需 API 密钥，也没有学习模式。
+这是独立开发的实验版扩展，目前支持 **Home Depot 美国站和 Amazon 美国站的英文页面**。每个网站单独导出一个 JSON 文件。
 
 1. 点击页面上方的 **Download ZIP**，解压到长期保留的文件夹。无需安装 Node.js。
 2. 在 Edge 地址栏输入 `edge://extensions/`，Chrome 用户输入 `chrome://extensions/`。开启「开发人员模式」，点击「加载解压缩的扩展」，选择包含 `manifest.json` 的文件夹。如果已安装旧版 Home Depot 插件，建议先停用旧版。

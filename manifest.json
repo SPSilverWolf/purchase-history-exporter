@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Universal Purchase Exporter",
+  "name": "Purchase History Explorter",
   "version": "1.0.0",
   "description": "Export purchase dates, item numbers and prices from Home Depot US and Amazon US to local JSON.",
   "permissions": ["storage"],

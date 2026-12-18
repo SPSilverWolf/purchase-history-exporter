@@ -99,7 +99,7 @@ async function panel() {
   root.innerHTML =
     "<style>section{background:#102f3a;color:white;font:14px/1.5 system-ui;padding:18px;border-radius:14px;width:264px;box-shadow:0 6px 22px #0004}button,input{font:inherit;padding:6px;border:0;border-radius:6px;margin:3px;color:#103344;background:#e5f4f7}button{cursor:pointer}button:first-of-type{background:#73eed0;font-weight:bold}button:disabled{opacity:.5}input{width:80px}p{overflow-wrap:anywhere}</style><section><strong>" +
     platform +
-    " · Purchase Export</strong><p>Match the site’s year filter and start on page 1.</p><label>Year 年份 <input type=number min=1995 max=2100></label><br><button>Export 导出</button><button>Stop 停止</button><button>Save 保存</button><button>Hide 隐藏</button></section>";
+    " · Purchase History Explorter</strong><p>Match the site’s year filter and start on page 1.</p><label>Year 年份 <input type=number min=1995 max=2100></label><br><button>Export 导出</button><button>Stop 停止</button><button>Save 保存</button><button>Hide 隐藏</button></section>";
   document.body.append(host);
   const [start, stop, save, hide] = root.querySelectorAll("button"),
     year = root.querySelector("input"),
