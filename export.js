@@ -99,9 +99,9 @@ async function panel() {
   root.innerHTML =
     "<style>section{background:#102f3a;color:white;font:14px/1.5 system-ui;padding:18px;border-radius:14px;width:264px;box-shadow:0 6px 22px #0004}button,input{font:inherit;padding:6px;border:0;border-radius:6px;margin:3px;color:#103344;background:#e5f4f7}button{cursor:pointer}button:first-of-type{background:#73eed0;font-weight:bold}button:disabled{opacity:.5}input{width:80px}p{overflow-wrap:anywhere}</style><section><strong>" +
     platform +
-    " · Purchase History Exporter</strong><p>Match the site’s year filter and start on page 1.</p><label>Year 年份 <input type=number min=1995 max=2100></label><br><button>Export 导出</button><button>Stop 停止</button><button>Save 保存</button><button>Hide 隐藏</button></section>";
+    " · Purchase History Exporter</strong><p>Match the site’s year filter and start on page 1.</p><label>Year <input type=number min=1995 max=2100></label><br><button>Export</button><button>Stop</button><button>Save</button><button>Minimize</button></section><button hidden>Open exporter</button>";
   document.body.append(host);
-  const [start, stop, save, hide] = root.querySelectorAll("button"),
+  const [start, stop, save, minimize, reopen] = root.querySelectorAll("button"),
     year = root.querySelector("input"),
     msg = (t) => (root.querySelector("p").textContent = t);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -141,7 +141,7 @@ async function panel() {
   }
   async function run() {
     running = true;
-    start.disabled = year.disabled = hide.disabled = true;
+    start.disabled = year.disabled = true;
     stop.disabled = false;
     let note = "No next page detected. Verify coverage.";
     try {
@@ -234,7 +234,7 @@ async function panel() {
     }
     running = false;
     stop.disabled = true;
-    start.disabled = year.disabled = hide.disabled = false;
+    start.disabled = year.disabled = false;
     await request("clear").catch(() => {});
     msg(
       note +
@@ -247,13 +247,32 @@ async function panel() {
     download(note);
   }
   stop.disabled = save.disabled = true;
-  hide.onclick = () => host.remove();
+
+  const section = root.querySelector("section");
+  const key = "purchase-history-exporter:minimized";
+  function togglePanel(minimized, focus = true) {
+    section.hidden = minimized;
+    reopen.hidden = !minimized;
+    if (focus) (minimized ? reopen : minimize).focus();
+    try {
+      sessionStorage.setItem(key, minimized ? "1" : "0");
+    } catch {}
+  }
+  minimize.onclick = () => togglePanel(true);
+  reopen.onclick = () => togglePanel(false);
+  try {
+    togglePanel(sessionStorage.getItem(key) === "1", false);
+  } catch {}
+
   stop.onclick = () => {
     running = false;
   };
   save.onclick = () => download("Stopped. Manual snapshot");
   start.onclick = () => {
-    if (!year.value || !year.reportValidity()) return;
+    if (!year.value || !year.validity.valid) {
+      msg("Enter a year between 1995 and 2100.");
+      return;
+    }
     state = { year: +year.value, page: 0, orders: [], last: "" };
     save.disabled = true;
     run();

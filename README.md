@@ -29,7 +29,8 @@ Use the steps below for Chrome, Edge, Brave, Opera or Vivaldi.
 2. Open the extensions manager listed above. Type internal addresses directly in the address bar. Enable **Developer mode** and click **Load unpacked** (**Load Unpacked Extension** in Opera). Select the extracted folder containing `manifest.json`. Confirm **Purchase History Exporter** is enabled. Disable any older exporter on the same site to avoid duplicate panels.
 3. Sign in on the US site in English. Open the history link above and refresh. Select the desired year on the site, newest first, and start on page 1. If the site splits the year into periods, run each period separately.
 4. Enter the same year in the floating panel. Click **Export** once per store. Keep the history tab open. Temporary tabs open and close as the extension checks one order at a time. Do not navigate them manually.
-5. **Save** downloads progress so far. **Stop** ends the run after the current lookup. The completed run downloads one JSON per store to your browser downloads. No file is created if no orders were captured.
+5. **Minimize** collapses the panel without stopping the export. Click **Open exporter** in the upper right to restore it.
+6. **Save** downloads progress so far. **Stop** ends the run after the current lookup. The completed run downloads one JSON per store to your browser downloads. No file is created if no orders were captured.
 
 ## Check your results
 
@@ -71,8 +72,8 @@ Compare the first and last order, order count and a few multi-item receipts with
 1. 点击页面上方的 **Download ZIP**，解压到长期保留的文件夹。无需安装 Node.js。
 2. 按上表打开扩展管理页，内部地址请直接输入浏览器地址栏。开启「开发者模式」，点击 **Load unpacked（加载已解压的扩展程序）**，Opera 中选 **Load Unpacked Extension**。选择解压后包含 `manifest.json` 的文件夹，确认 **Purchase History Exporter** 已启用。如果已安装旧版 Home Depot 插件，建议先停用旧版。
 3. 登录自己的账户，打开上表中的购买历史链接并刷新。把网站语言设为英文，筛选想导出的年份，回到第一页。如果网站按季度显示，分季度运行。
-4. 在右上角输入相同年份，点击 **Export 导出**。程序会依次打开详情页并自动翻页，请保留原标签页，不要手动关闭临时标签页。
-5. **Save 保存** 可随时下载当前结果，**Stop 停止** 会在当前查询结束后停止。完成后在浏览器的下载记录中查看文件。没有识别到订单时不会生成文件。
+4. 在右上角输入相同年份，点击 **Export**。程序会依次打开详情页并自动翻页，请保留原标签页，不要手动关闭临时标签页。点击 **Minimize** 可缩小面板，导出会继续。点击右上角的 **Open exporter** 即可重新展开。
+5. **Save** 可随时下载当前结果，**Stop** 会在当前查询结束后停止。完成后在浏览器的下载记录中查看文件。没有识别到订单时不会生成文件。
 6. 在 JSON 中查看 orders → items。Amazon 的 itemNumber 是 ASIN，Home Depot 优先使用商品编号或 SKU。price 可能是多件合计，unitPrice 表示识别到的单价，lineTotal 表示标明的行金额。null 表示未知。
 7. 核对订单数量和首尾日期，查看 note、reviewOrders 和 issue。如果连续三笔详情无法识别，检查登录状态和网页布局。找不到下一页时可能提前结束，可从遗漏页重新运行并核对重复记录。
 

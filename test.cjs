@@ -53,3 +53,48 @@ assert.equal(rows[1].internet, "123456789");
 assert.equal(d.nextPage(1), null);
 assert.equal(d.priceFields("$12.99 $9.99").price, null);
 console.log("Passed both stores, pagination, dates, identifiers and prices");
+const compactReceipt = fixture(
+  "www.homedepot.com",
+  "<main><div>Product InformationItemQtyPriceSample Nozzle Gel1$10.02Model #TEST500Store SKU #000123456</div><div>Sample Brush Compatible with Model ABC2011$9.00Model #ABCStore SKU #000123457</div></main>",
+);
+const compactRows = compactReceipt.depotItems(compactReceipt.doc.body);
+assert.equal(compactRows[0].name, "Sample Nozzle Gel");
+assert.equal(compactRows[1].name, "Sample Brush Compatible with Model ABC201");
+assert.equal(compactRows[0].review, true);
+console.log("Receipt name tests passed");
+async function testPanel(host) {
+  const w = fixture(host, "<main></main>").doc.defaultView;
+  w.chrome.runtime.sendMessage = async () => ({ value: null });
+  const attach = w.Element.prototype.attachShadow;
+  let root;
+  w.Element.prototype.attachShadow = function (opts) {
+    return (root = attach.call(this, opts));
+  };
+  const show = w.eval(source + "\n;panel");
+  await show();
+  const [start, stop, save, minimize, open] = root.querySelectorAll("button");
+  assert.equal(minimize.textContent, "Minimize");
+  assert.equal(open.textContent, "Open exporter");
+  assert.doesNotMatch(root.textContent, /\p{Script=Han}/u);
+  const year = root.querySelector("input");
+  year.value = "2025";
+  start.click();
+  minimize.click();
+  assert.equal(open.hidden, false);
+  assert.equal(root.querySelector("section").hidden, true);
+  open.click();
+  assert.equal(root.querySelector("section").hidden, false);
+  assert.equal(year.value, "2025");
+  assert.equal(stop.disabled, false);
+  assert.equal(start.disabled, true);
+  stop.click();
+  minimize.click();
+  await show();
+  assert.equal(root.querySelector("section").hidden, true);
+  root.querySelectorAll("button")[4].click();
+  assert.equal(root.querySelector("section").hidden, false);
+  w.close();
+}
+Promise.all(["www.homedepot.com", "www.amazon.com"].map(testPanel)).then(() =>
+  console.log("Panel checks passed on both hosts"),
+);
