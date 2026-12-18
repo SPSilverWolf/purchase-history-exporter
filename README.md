@@ -1,6 +1,6 @@
-# Purchase History Explorter
+# Purchase History Exporter
 
-[中文使用说明](#中文使用说明) · [Download ZIP](https://github.com/SPSilverWolf/purchase-history-explorter/archive/refs/heads/main.zip)
+[中文使用说明](#中文使用说明) · [Download ZIP](https://github.com/SPSilverWolf/purchase-history-exporter/archive/refs/heads/main.zip)
 
 Export purchase history from **Home Depot US** and **Amazon US** to local JSON. This independent, experimental Manifest V3 extension uses the signed-in browser and two site-specific parsers. It does not work on arbitrary stores.
 
