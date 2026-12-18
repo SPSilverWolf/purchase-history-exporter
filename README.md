@@ -9,10 +9,26 @@ Export purchase history from **Home Depot US** and **Amazon US** to local JSON. 
 | Home Depot | [Purchase History](https://www.homedepot.com/myaccount/purchase-history) | Item number, SKU, Internet number, UPC and model when shown |
 | Amazon | [Your Orders](https://www.amazon.com/gp/your-account/order-history) | ASIN from product links on order details |
 
+## Browser compatibility
+
+These instructions cover desktop browsers. Chrome and Edge are the primary targets. No browser has been verified end to end on both live stores. Click a browser name for its documentation.
+
+| Browser | Current build | Open the extensions manager |
+| --- | --- | --- |
+| [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world) | Primary target | `chrome://extensions/` |
+| [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions-chromium/getting-started/extension-sideloading) | Primary target | `edge://extensions/` |
+| [Brave](https://brave.com/compare/chrome-vs-brave/) | Expected to work, untested | `brave://extensions/` |
+| [Opera](https://help.opera.com/en/extensions/testing/) | Expected to work, untested | `opera:extensions` |
+| [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) | Expected to work, untested | **Tools → Extensions** or Ctrl+Shift+E on Windows |
+| [Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background) | Unsupported | Requires a port from the service worker to background scripts. |
+| [Safari](https://developer.apple.com/safari/extensions/) | Unsupported | Requires a Safari build converted and packaged with Xcode. |
+
 ## Install and run
 
+Use the steps below for Chrome, Edge, Brave, Opera or Vivaldi. Firefox and Safari users can use a desktop Chrome or Edge profile signed in to the same store account.
+
 1. Download the ZIP above and extract it to a permanent folder. No build or npm installation is required.
-2. Open `edge://extensions/` in Edge or `chrome://extensions/` in Chrome. Enable **Developer mode**, select **Load unpacked** and choose the extracted folder containing `manifest.json`. Disable any older exporter on the same site to avoid duplicate panels.
+2. Open the extensions manager listed above. Type internal addresses directly in the address bar. Enable **Developer mode** and click **Load unpacked** (**Load Unpacked Extension** in Opera). Select the extracted folder containing `manifest.json`. Confirm **Purchase History Exporter** is enabled. Disable any older exporter on the same site to avoid duplicate panels.
 3. Sign in on the US site in English. Open the history link above and refresh. Select the desired year on the site, newest first, and start on page 1. If the site splits the year into periods, run each period separately.
 4. Enter the same year in the floating panel. Click **Export** once per store. Keep the history tab open. Temporary tabs open and close as the extension checks one order at a time. Do not navigate them manually.
 5. **Save** downloads progress so far. **Stop** ends the run after the current lookup. The completed run downloads one JSON per store to your browser downloads. No file is created if no orders were captured.
@@ -38,11 +54,29 @@ Compare the first and last order, order count and a few multi-item receipts with
 
 这是独立开发的实验版扩展，目前支持 **Home Depot 美国站和 Amazon 美国站的英文页面**。每个网站单独导出一个 JSON 文件。
 
+### 浏览器兼容性
+
+以下说明适用于电脑端。目前尚未在任何浏览器上完成两个网站的全流程实测。点击上方英文兼容性表格中的浏览器名称，可查看对应的官方文档。
+
+| 浏览器 | 当前版本兼容情况 | 扩展管理入口或限制 |
+| --- | --- | --- |
+| Chrome | 主要适配 | `chrome://extensions/` |
+| Edge | 主要适配 | `edge://extensions/` |
+| Brave | 预计兼容，尚未实测 | `brave://extensions/` |
+| Opera | 预计兼容，尚未实测 | `opera:extensions` |
+| Vivaldi | 预计兼容，尚未实测 | 菜单「工具 → 扩展程序」，Windows 可按 Ctrl+Shift+E |
+| Firefox | 当前不支持 | 需要将后台服务工作线程改为 Firefox 支持的后台脚本。 |
+| Safari | 当前不支持 | 需要用 Xcode 转换并打包 Safari 专用版本。 |
+
+### 安装与使用
+
+以下步骤适用于表格中的前五款浏览器。Firefox 和 Safari 暂时无法直接安装此 ZIP 包，可在电脑上用 Chrome 或 Edge 登录同一个购物账号后导出。
+
 1. 点击页面上方的 **Download ZIP**，解压到长期保留的文件夹。无需安装 Node.js。
-2. 在 Edge 地址栏输入 `edge://extensions/`，Chrome 用户输入 `chrome://extensions/`。开启「开发人员模式」，点击「加载解压缩的扩展」，选择包含 `manifest.json` 的文件夹。如果已安装旧版 Home Depot 插件，建议先停用旧版。
+2. 按上表打开扩展管理页，内部地址请直接输入浏览器地址栏。开启「开发者模式」，点击 **Load unpacked（加载已解压的扩展程序）**，Opera 中选 **Load Unpacked Extension**。选择解压后包含 `manifest.json` 的文件夹，确认 **Purchase History Exporter** 已启用。如果已安装旧版 Home Depot 插件，建议先停用旧版。
 3. 登录自己的账户，打开上表中的购买历史链接并刷新。把网站语言设为英文，筛选想导出的年份，回到第一页。如果网站按季度显示，分季度运行。
 4. 在右上角输入相同年份，点击 **Export 导出**。程序会依次打开详情页并自动翻页，请保留原标签页，不要手动关闭临时标签页。
-5. **Save 保存** 可随时下载当前结果，**Stop 停止** 会在当前查询结束后停止。完成后按 Ctrl+J 查看下载。没有识别到订单时不会生成文件。
+5. **Save 保存** 可随时下载当前结果，**Stop 停止** 会在当前查询结束后停止。完成后在浏览器的下载记录中查看文件。没有识别到订单时不会生成文件。
 6. 在 JSON 中查看 orders → items。Amazon 的 itemNumber 是 ASIN，Home Depot 优先使用商品编号或 SKU。price 可能是多件合计，unitPrice 表示识别到的单价，lineTotal 表示标明的行金额。null 表示未知。
 7. 核对订单数量和首尾日期，查看 note、reviewOrders 和 issue。如果连续三笔详情无法识别，检查登录状态和网页布局。找不到下一页时可能提前结束，可从遗漏页重新运行并核对重复记录。
 
