@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Purchase Exporter",
+  "version": "1.0.0",
+  "description": "Export purchase dates, item numbers and prices from Home Depot US and Amazon US to local JSON.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.homedepot.com/myaccount/*",
+        "https://homedepot.com/myaccount/*",
+        "https://www.amazon.com/gp/your-account/order*",
+        "https://www.amazon.com/your-orders*",
+        "https://www.amazon.com/your-account/order*",
+        "https://www.amazon.com/gp/css/summary*"
+      ],
+      "js": ["common.js", "homedepot.js", "amazon.js", "export.js"]
+    }
+  ]
+}

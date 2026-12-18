@@ -1,0 +1,9 @@
+*.json
+!manifest.json
+*.zip
+*.csv
+*.pdf
+*.log
+.env*
+node_modules/
+
